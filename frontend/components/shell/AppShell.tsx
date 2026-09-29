@@ -35,7 +35,7 @@ export function AppShell({
     <div className="flex h-screen overflow-hidden bg-surface-subtle">
       <Sidebar collapsed={collapsed} onToggle={handleToggle} />
       <div className="flex flex-col flex-1 min-w-0">
-        <Header crumbs={crumbs} onToggleSidebar={handleToggle} isSidebarCollapsed={collapsed} />
+        <Header crumbs={crumbs} />
         <main className="flex-1 overflow-y-auto p-4 lg:p-6">{children}</main>
       </div>
     </div>
