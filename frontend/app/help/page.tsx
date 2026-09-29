@@ -29,7 +29,7 @@ export default function HelpPage() {
       <div className="space-y-4">
         <Panel title="The core idea" bodyClassName="px-4 py-4">
           <p className="text-sm text-ink max-w-3xl">
-            Every CPSE keeps its own material codes. Harmonix does not replace them. It
+            Every CPSE keeps its own material codes. Parichay does not replace them. It
             establishes a neutral <strong>National Material Identifier</strong> above them and
             maintains a crosswalk from each legacy code to that identity.
           </p>

@@ -103,7 +103,7 @@ export default function ReviewQueuePage() {
       try {
         await api.post(`/review-queue/${detail.id}/decide`, {
           decision,
-          steward: "demo.steward",
+          steward: "material.manager",
           reason: reason || null,
           override_nmi: overrideNmi.trim() || null,
         });
