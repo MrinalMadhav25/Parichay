@@ -54,13 +54,14 @@ def _startup() -> None:
     bootstrap_schema(dim)
     weights.seed_defaults()
 
-    STARTUP_STATE["stage"] = "hydrating_indexes"
-    hydrate = hydrate_indexes()
-    STARTUP_STATE["detail"]["hydration"] = hydrate
-
     with get_conn() as conn:
         raw_count = int(conn.execute("SELECT count(*) AS n FROM raw_records").fetchone()["n"])
         golden_count = int(conn.execute("SELECT count(*) AS n FROM golden_records").fetchone()["n"])
+
+    if raw_count > 0:
+        STARTUP_STATE["stage"] = "hydrating_indexes"
+        hydrate = hydrate_indexes()
+        STARTUP_STATE["detail"]["hydration"] = hydrate
 
     if raw_count == 0 and s.auto_seed:
         # First boot: make the application demonstrable without a manual step.
@@ -79,6 +80,10 @@ def _startup() -> None:
 
         result = run_harmonization()
         STARTUP_STATE["detail"]["harmonization"] = result.stats
+
+    # Clean up garbage after heavy startup seeding/harmonization
+    import gc
+    gc.collect()
 
     # Re-read the index state: seeding rehydrates, so the figures captured
     # before it ran describe an empty database and would misreport what the
@@ -113,9 +118,12 @@ app = FastAPI(
     lifespan=lifespan,
 )
 
+cors_origins_env = os.getenv("CORS_ORIGINS", "*")
+cors_origins = [o.strip() for o in cors_origins_env.split(",") if o.strip()]
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:3000", "http://127.0.0.1:3000", "http://web:3000"],
+    allow_origins=cors_origins if cors_origins != ["*"] else ["*"],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
