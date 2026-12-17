@@ -1,10 +1,10 @@
-# Harmonix — AI-Driven Standardization & Harmonization of Material Codes Across CPSEs
+# Parichay — AI-Driven Standardization & Harmonization of Material Codes Across CPSEs
 
 Smart India Hackathon 2026 · Enterprise prototype
 
 Independent CPSEs each maintain their own material master. The same 6-inch
 carbon steel gate valve is `10023841` at BHEL, `MAT-GV-0284` at IOCL and
-`400000918273` at NTPC. Harmonix does **not** try to replace or merge those
+`400000918273` at NTPC. Parichay does **not** try to replace or merge those
 codes. It establishes a neutral **National Material Identifier (NMI)** above
 them and maintains the crosswalk between the two.
 
